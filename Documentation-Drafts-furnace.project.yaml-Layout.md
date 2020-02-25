@@ -24,20 +24,23 @@ preprocess:
 
 * `postprocess`: Same as `preprocess`, but these happen _after_ the rest of the processing. 
 
+```
 postprocess: We subprocess.run() each of these after doing everything else.
     - ['python', 'my-other-important-script.py']
-    
-repositories:
-    -
-        type: git
-        remote: git@github.com:macloo/html_css_templates.git
-        target: ../html_css_templates
+```
 
-data-sources: 
+* `data-sources`: A list of data sources to be collected into the `furnace-data.xml` file provided to Furnace's page templates. Each item has the following elements:  
+  `type`: This will be "filesystem". No other datasource types are yet implemented.  
+  `directory`: The files' location relative to the project root.
+  `filemask`: The filemask identifying the files to read. Can be '*', for all files in the directory, or a single specific filename. Furnace will use each file's mimetype to decide which file handler to use.
+
+  ``` 
+  data-sources: 
     docpages: 
         type:   filesystem
         directory: ./texts
         filemask: '*.markdown'
+  ```
 
 pages: 
     docpages:
